@@ -6,7 +6,10 @@ if (!process.env.MONGODB_URI) {
 
 const uri = process.env.MONGODB_URI;
 const options = {
-  maxPoolSize: 10, // Maximum number of connections in the pool
+  // Cluster0 is shared by several D79 apps, so keep this app's share of connections small.
+  appName: 'job-application',
+  maxPoolSize: 5,
+  maxIdleTimeMS: 60_000,
   serverSelectionTimeoutMS: 5000, // Timeout for server selection
   socketTimeoutMS: 45000, // Timeout for socket operations
 };
